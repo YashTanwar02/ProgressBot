@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Chat - ProgressBot{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-gradient-to-r from-blue-100 via-pink-100 to-purple-100 rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">ProgressBot Assistant</h1>
+    
+    <div id="chat-container" class="mb-6 p-6 bg-white bg-opacity-90 rounded-lg shadow-lg h-96 overflow-y-auto">
+        <!-- Chat messages will appear here -->
+        <div class="text-center text-gray-500 py-10">Start chatting with the ProgressBot assistant...</div>
+    </div>
+
+    <form id="chat-form" class="flex gap-2">
+        <input type="text" id="user-message" 
+               class="flex-1 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white" 
+               placeholder="Type your message here..." required>
+        <button type="submit" 
+                class="bg-gradient-to-r from-blue-500 via-pink-500 to-purple-500 hover:from-blue-600 hover:via-pink-600 hover:to-purple-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-all">
+            Send
+        </button>
+    </form>
+</div>
+
+<script>
+document.getElementById('chat-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('user-message');
+    const message = input.value.trim();
+    if (!message) return;
+
+    // Add user message to chat
+    const chatContainer = document.getElementById('chat-container');
+    chatContainer.innerHTML += `
+        <div class="mb-4 text-right">
+            <div class="inline-block bg-blue-100 text-blue-900 px-4 py-2 rounded-lg max-w-xs md:max-w-md lg:max-w-lg">
+                ${message}
+            </div>
+        </div>`;
+    
+    input.value = '';
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    // Get bot response
+    try {
+        const response = await fetch('/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message })
+        });
+        
+        const data = await response.json();
+        chatContainer.innerHTML += `
+            <div class="mb-4">
+                <div class="inline-block bg-gray-200 text-gray-800 px-4 py-2 rounded-lg max-w-xs md:max-w-md lg:max-w-lg">
+                    ${data.response}
+                </div>
+            </div>`;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Dashboard{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .active {
+      background-color:rgb(244, 245, 249);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-lg p-8 flex-shrink-0 overflow-y-auto">
+    <h2 class="text-4xl font-semibold mb-6 text-blue-700">ProgressBot</h2>
+    <nav class="space-y-2">
+      <a href="/chat" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">💬 Chat Assistant</a>
+      <a href="#goals" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">🎯 Goal Management</a>
+      <a href="#courses" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">📚 Courses</a>
+      <a href="#progress-overview" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">📊 Progress Overview</a>
+      <a href="#progress-summary" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">📈 Progress</a>
+      <a href="#motivation" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">💡 Motivation</a>
+      <a href="#feedback" class="block px-3 py-2 rounded hover:bg-gray-200 scroll-link">📝 Feedback</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 overflow-y-auto" style="background:rgb(227, 223, 223);">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Active Link Highlight Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('.scroll-link');
+      const sections = Array.from(links).map(link => document.querySelector(link.getAttribute('href')));
+  
+      // Function to clear active classes
+      function clearActiveStates() {
+        links.forEach(link => link.classList.remove('active'));
+        sections.forEach(section => section.classList.remove('ring-2', 'ring-blue-400', 'rounded'));
+      }
+  
+      // Function to activate based on scroll position
+      function activateByScroll() {
+        let index = sections.findIndex(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top >= 0 && rect.top <= window.innerHeight / 2;
+        });
+  
+        if (index !== -1) {
+          clearActiveStates();
+          links[index].classList.add('active');
+          sections[index].classList.add('ring-2', 'ring-blue-400', 'rounded');
+        }
+      }
+  
+      // Listen for scroll to trigger active state
+      window.addEventListener('scroll', activateByScroll);
+  
+      // Highlight immediately on click too
+      links.forEach((link, i) => {
+        link.addEventListener('click', () => {
+          clearActiveStates();
+          link.classList.add('active');
+          sections[i].classList.add('ring-2', 'ring-blue-400', 'rounded');
+        });
+      });
+  
+      activateByScroll(); // Run on load
+    });
+  </script>
+  
+</body>
+</html>

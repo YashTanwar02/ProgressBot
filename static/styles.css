@@ -1,0 +1,305 @@
+/* Chat Styles */
+#chat-container {
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 #f1f1f1;
+}
+
+#chat-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chat-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#chat-container::-webkit-scrollbar-thumb {
+    background-color: #6366f1;
+    border-radius: 4px;
+}
+
+:root {
+    --aura: #e96932;
+    --primary: #6366f1;
+    --secondary: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --light: #f8fafc;
+    --dark: #1e293b;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  body {
+    background-color: #f9fafb;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3 {
+    font-weight: bold;
+    color: #1f2937;
+  }
+  
+  h1 { font-size: 1.875rem; } /* text-3xl */
+  h2 { font-size: 1.5rem; }   /* text-2xl */
+  h3 { font-size: 1.25rem; }  /* text-xl */
+  
+  .dashboard-section {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    box-shadow: var(--shadow);
+  }
+  
+  #goals {
+    border-left: 4px solid var(--primary);
+    background: #96c0f55c;
+  }
+  
+  #courses {
+    border-left: 4px solid var(--success);
+    background: rgba(202, 245, 202, 0.398);
+  }
+  
+  #progress-overview {
+    border-left: 4px solid var(--aura);
+    border-right: 4px solid var(--aura);
+    border-top: 4px solid var(--aura);
+    border-bottom: 4px solid var(--aura);
+    background: rgba(247, 216, 185, 0.368);
+  }
+  
+  #motivation {
+    background: rgba(174, 189, 252, 0.343);
+  }
+  
+  #feedback {
+    background: rgba(227, 169, 248, 0.31);
+  }
+
+  #progress-summary {
+    background: rgba(247, 189, 237, 0.274);
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  label {
+    display: block;
+    color: #4b5563;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  
+  .btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    transform: scale(1);
+  }
+  
+  .btn:hover {
+    transform: scale(1.05);
+  }
+  
+  .btn:active {
+    transform: scale(0.95);
+  }
+  
+  .btn-primary {
+    background-color: var(--primary);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--secondary);
+  }
+  
+  .btn-success {
+    background-color: var(--success);
+    color: white;
+  }
+  
+  .btn-success:hover {
+    background-color: #059669; /* hover:bg-green-600 */
+  }
+  
+  .btn-danger {
+    background-color: var(--danger);
+    color: white;
+  }
+  
+  .btn-danger:hover {
+    background-color: #dc2626; /* hover:bg-red-600 */
+  }
+  
+  .test-container {
+    max-width: 64rem;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  .question-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 1rem;
+    background: linear-gradient(to bottom right, white, #f9fafb);
+    border: 1px solid rgba(241, 245, 249, 0.6);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  
+  .option {
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    transition: all 0.2s ease;
+  }
+  
+  .option:hover {
+    background-color: #eef2ff;
+    border-color: #c7d2fe;
+  }
+  
+  .option input[type="radio"]:checked + label {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  
+  .result-container {
+    max-width: 40rem;
+    margin: 0 auto;
+    text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  .result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  
+  .mcq-form-container {
+    max-width: 48rem;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  .chart-container {
+    background: white;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+  }
+  
+  #goal-list button {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background-color: #f1f1f6;
+    color: #0a1c56;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.1);
+  }
+  
+  #goal-list button:hover {
+    background-color: #c7d2fe;
+  }
+  
+  #goal-description {
+    border-radius: 0.75rem;
+    background-color: #eef2ff;
+    border: 1px solid #e0e7ff;
+  }
+  
+  #quoteList li {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(to right, #eff6ff, #e0e7ff);
+    margin-bottom: 0.75rem;
+    border-left: 4px solid var(--primary);
+  }
+  
+  .feedback-item {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: #f9fafb;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+  
+  .feedback-item:hover {
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  
+  aside {
+    background: linear-gradient(195deg, #b3dbdfcd, #aacbd1cd);
+    border-right:#1e293b 2px solid;
+  }
+  
+  .scroll-link {
+    transition: all 0.2s ease;
+  }
+  
+  .scroll-link:hover {
+    padding-left: 1rem;
+  }
+  
+  .scroll-link.active {
+    background: linear-gradient(to right, #dbeafe, #e0e7ff);
+    border-left: 4px solid var(--primary);
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+  
+    .test-container,
+    .question-card {
+      padding: 1rem;
+    }
+  }
+  

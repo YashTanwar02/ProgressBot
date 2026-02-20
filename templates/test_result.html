@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Test Result - PGTrack{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <h2>Test Result</h2>
+    <p>Your score: <strong>{{ score }}</strong> out of <strong>{{ total }}</strong></p>
+    
+    <div class="result-actions">
+        <a href="/" class="btn">Back to Dashboard</a>
+        <a href="/export/pdf" class="btn">Download PDF Report</a>
+    </div>
+</div>
+{% endblock %}
