@@ -1,75 +1,197 @@
-# ProgressBot
+# Test Management System
 
-ProgressBot is a Flask-based web application designed to help users manage their goals, courses, and tests while providing a chat assistant powered by the Gemini API.
+# Project Overview
+
+This is a web-based **Test Management System** built using **Flask** and **PostgreSQL**. The system allows users to register, log in, and take online tests. Admins can manage users, test types, and test questions, as well as allocate tests to students.
 
 ---
 
 # Features
 
-- **Dashboard**: View and manage your goals, courses, and test results.
-- **Goal Management**: Add, delete, and view your goals.
-- **Course Management**: Add courses and associated multiple-choice questions (MCQs).
-- **Test Taking**: Take tests based on the courses and view results.
-- **Live Chat Assistant**: Interact with the ProgressBot assistant for guidance and support.
+- User Registration & Authentication
+  - OTP-based email verification
+  - Profile picture upload
+  - Secure password storage with hashing
+
+- Dashboard
+  - User statistics
+  - Test performance tracking
+
+- User Management
+  - List, search, edit, delete users
+  - Add new users manually
+
+- Test Management
+  - Test Type creation and management
+  - Test Master module for managing questions
+  - Question image upload
+
+- Test Allocation
+  - Assign tests to specific users
+  - View allocated tests
+
+- Examination Process
+  - Fetch questions for a selected test
+  - Submit answers and calculate score
+  - Automatic pass/fail determination
+
+- Reports
+  - View test attempts and results
+  - Overall statistics of passed/failed students
+
+- User Session Management
+  - Secure login/logout
+  - user authentication
 
 ---
 
 # Technologies Used
 
-- Flask
-- Flask-Cors
-- Flask-SQLAlchemy
+- Backend: Flask (Python), Flask-Mail, SQLAlchemy
+- Frontend: HTML, CSS, Bootstrap
+- Database: PostgreSQL
+- Security: Password Hashing, Secure Sessions
+
+---
+
+# Installation Guide
+
+# Prerequisites
+
+- Python (>=3.8)
 - PostgreSQL
-- Tailwind CSS
-- Google Generative AI (Gemini API)
+- Virtual Environment (recommended)
 
 ---
 
 # Setup Instructions
 
-## 1. Copy the Project
+1. Download files from Zip folder and add it to your folder
 
-Download or clone the project folder.
-
-## 2. Create a Virtual Environment (Optional but Recommended)
-
-### Windows
+2. Create and activate a virtual environment:
 
 ```bash
 python -m venv venv
+```
+
+On Windows:
+
+```bash
 venv\Scripts\activate
-Linux / Mac
-python3 -m venv venv
-source venv/bin/activate
-3. Install Dependencies
+```
+
+3. Install dependencies:
+
+```bash
 pip install -r requirements.txt
-4. Initialize the Database
-python init_db.py
-5. Seed the Database
-python seed_db.py
-6. Run the Application
-python app.py
-7. Access the Application
+```
 
-Open your browser and visit:
+4. Set up the database:
 
-http://127.0.0.1:5000
-Usage
-Navigate through the sidebar to access different features.
-Manage goals, courses, and tests easily.
-Use the live chat assistant for guidance and support.
-Project Structure
-ProgressBot/
-│
-├── app.py
-├── init_db.py
-├── seed_db.py
-├── requirements.txt
-├── templates/
-├── static/
-└── README.md
-Future Improvements
-User Authentication
-Progress Analytics Dashboard
-AI-based Study Recommendations
-Deployment Support
+- Create a PostgreSQL database
+- Update `config.py` with your database and Mail credentials
+- Run database migrations:
+
+```bash
+flask db init
+flask db migrate -m "Initial migration"
+flask db upgrade
+```
+
+5. Run the application:
+
+```bash
+flask run
+```
+
+The app will be accessible at:
+
+```txt
+http://127.0.0.1:5000/
+```
+
+---
+
+# Configuration
+
+Update the `config.py` file with your PostgreSQL and email SMTP settings:
+
+```python
+class Config:
+    SECRET_KEY = 'your_secret_key'
+    SQLALCHEMY_DATABASE_URI = 'postgresql://username:password@localhost/examdb'
+    MAIL_SERVER = 'smtp.yourmail.com'
+    MAIL_PORT = 587
+    MAIL_USE_TLS = True
+    MAIL_USERNAME = 'your-email@example.com'
+    MAIL_PASSWORD = 'your-email-password'
+```
+
+---
+
+# Folder Structure
+
+```txt
+/Test-Management-system
+│── /static          # Static assets (CSS, JS, images)
+│── /templates       # HTML templates
+│── config.py        # Application configuration
+│── extensions.py    # Flask extensions setup
+│── models.py        # Database models
+│── app.py           # Main application file
+│── requirements.txt # Dependencies list
+│── readme           # Documentation
+```
+
+---
+
+# Future Enhancements
+
+- Role-based access control (Admin, Student, Teacher)
+- Timer-based test attempts
+- Detailed test analytics
+- Multi-language support
+
+---
+
+# 📸 Application Screenshots
+
+## 📝 Registration Page
+
+![Registration Page](images/registration.png)
+
+## 🔐 Login Page
+
+![Login Page](images/login.png)
+
+## ✅ Verification Page
+
+![Verification Page](images/verification.png)
+
+## 📊 Dashboard Page
+
+![Dashboard Page](images/dashboard.png)
+
+## 👤 User Page
+
+![User Page](images/user.png)
+
+## 🧪 Test Type Page
+
+![Test Type Page](images/test-type.png)
+
+## 📋 Test Master Page
+
+![Test Master Page](images/test-master.png)
+
+## 📌 Allocate Test Page
+
+![Allocate Test Page](images/allocate-test.png)
+
+## 🧑 User Test Page
+
+![User Test Page](images/user-test.png)
+
+## 📈 Reports Page
+
+![Reports Page](images/reports.png)
